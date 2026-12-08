@@ -1,0 +1,21 @@
+# --- vom Server-Werkzeug ergänzt: Geheimnisse und Laufzeitdaten nie ins Repo ---
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.zip
+*.log
+node_modules/
+.next/
+dist/
+build/
+__pycache__/
+.venv/
+tsconfig.tsbuildinfo
+data/
