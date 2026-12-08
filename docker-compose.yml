@@ -1,12 +1,11 @@
 name: gegendasgrundgesetz
 # gegendasgrundgesetz – „Gegen das Grundgesetz“ hinter Traefik + Cloudflare Tunnel
-# Start:  cp .env.example .env  (Passwort setzen)  ->  docker-compose up -d --build
+# Start:  docker-compose up -d --build
 services:
   gegendasgrundgesetz:
     build: .
     container_name: gegendasgrundgesetz
     restart: unless-stopped
-    env_file: .env
     networks:
       - proxy
     labels:

@@ -96,16 +96,72 @@ details ul{padding-left:20px;margin:0 0 12px}
 .nein b{display:block;color:var(--tanne);font-size:17px}
 .nein span{font-size:15.5px;color:var(--muted)}
 /* Zeitleiste */
-.tl{position:relative;margin:26px 0 10px;padding-left:36px}
-.tl:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;background:var(--hell);border-radius:3px}
-.ev{position:relative;margin:0 0 20px}
-.ev:before{content:"";position:absolute;left:-26px;top:5px;width:17px;height:17px;border-radius:50%;background:#fff;border:4px solid var(--dunkel)}
-.ev.mg:before{border-color:var(--magenta)}
-.ev.now:before{background:var(--magenta);border-color:var(--magenta)}
-.ev .y{font-family:"GTN";font-size:26px;color:var(--tanne);line-height:1}
-.ev .t{margin-top:3px;font-size:17px}
-.ev .q{font-size:14px;color:var(--muted)}
-.stand{font-size:14px;color:var(--muted);font-style:italic}
+.stand{font-size:14px;color:var(--muted);margin-top:-6px}
+.zl{list-style:none;margin:28px 0 0;padding:0;position:relative}
+.zl:before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--hell),var(--dunkel) 55%,var(--magenta))}
+.zp{position:relative;padding-left:40px;margin:0 0 14px}
+.zp:before{content:"";position:absolute;left:4px;top:20px;width:17px;height:17px;border-radius:50%;background:var(--sand);border:4px solid var(--dunkel);box-sizing:border-box}
+.zp>.zk,.zp>p{background:#fff}
+.zp>.zk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;padding:12px 16px 4px}
+.zp>p{margin:0;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:2px 16px 14px;font-size:16.5px;box-shadow:0 6px 18px -14px rgba(8,64,42,.5)}
+.zp time{font-family:"GTN";font-size:24px;color:var(--tanne);line-height:1}
+.kat{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:3px 9px;background:var(--sand2);color:var(--tanne)}
+.k-ger{background:#e3ecf7;color:#1d4f86}.k-gut{background:#dff1e4;color:var(--tanne)}.k-wahl{background:#fde3f0;color:#9c0057}.k-pol{background:#fff0d6;color:#8a5200}.k-amt{background:#ece6f6;color:#4b2f80}
+.zp.heute:before{background:var(--magenta);border-color:var(--magenta);box-shadow:0 0 0 0 rgba(230,0,126,.5);animation:puls 2s infinite}
+.zp.heute>.zk,.zp.heute>p{border-color:var(--magenta)}
+.zp.heute .kat{background:var(--magenta);color:#fff}
+.zp.bald:before{background:#fff;border-color:var(--magenta)}
+.zp.bald>.zk,.zp.bald>p{background:transparent;border-style:dashed}
+@keyframes puls{70%{box-shadow:0 0 0 12px rgba(230,0,126,0)}100%{box-shadow:0 0 0 0 rgba(230,0,126,0)}}
+.js .zp{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.js .zp.sicht{opacity:1;transform:none}
+@media(min-width:820px){
+  .zl:before{left:50%;margin-left:-1.5px}
+  .zp{width:50%;padding:0 34px 0 0}
+  .zp:before{left:auto;right:-8.5px}
+  .zp:nth-child(even){margin-left:50%;padding:0 0 0 34px}
+  .zp:nth-child(even):before{right:auto;left:-8.5px}
+  .zp{margin-bottom:-18px}
+  .zp:last-child{margin-bottom:0}
+}
+@media(min-width:820px){.wrap.zw-breit{max-width:980px}}
+@media (prefers-reduced-motion:reduce){.js .zp{opacity:1;transform:none;transition:none}.zp.heute:before{animation:none}}
+/* Köpfe */
+h3.zw{font-size:30px;color:var(--tanne);margin:34px 0 12px}
+.koepfe{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kopfk{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.kopfk.breit{grid-column:1/-1}
+.kopfk .wer b{display:block;font-size:18px;color:var(--tanne)}
+.kopfk .wer span{font-size:14px;color:var(--muted)}
+.kopfk h4{font-family:"GTN";font-weight:400;font-size:26px;line-height:1.08;color:var(--ink);margin:10px 0 8px}
+.kopfk p{font-size:16.5px}
+.kopfk.gewalt{border-left:5px solid var(--magenta)}
+.beleg{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+@media(max-width:640px){.koepfe{grid-template-columns:1fr}}
+/* Handeln */
+.buch{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:22px 0;overflow:hidden}
+section.alt .buch{background:var(--sand)}
+.buchkopf{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.buchkopf h3{font-size:clamp(28px,5vw,36px);color:var(--tanne);margin:0}
+.vol{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:#3a3a3a;color:#fff;border-radius:6px;padding:3px 8px}
+.buch.demo .vol{background:var(--dunkel)}
+.buch.demo{border:2px solid var(--dunkel)}
+.zuege{list-style:none;counter-reset:z;margin:0 0 12px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.zuege li{counter-increment:z;position:relative;padding:8px 0 8px 40px;border-bottom:1px solid var(--line)}
+.zuege li:before{content:counter(z);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:#3a3a3a;color:#fff;font-family:"GTN";font-size:17px;display:flex;align-items:center;justify-content:center}
+.buch.demo .zuege li:before{background:var(--dunkel)}
+.zuege b{display:block;font-size:16.5px}
+.zuege span{font-size:15px;color:var(--muted);line-height:1.4;display:block}
+@media(max-width:640px){.zuege{grid-template-columns:1fr}}
+.hoffnung{background:radial-gradient(120% 120% at 90% 0%,#12603c 0%,var(--tanne) 60%,#052c1c 100%);color:#e4f1e8;border-radius:20px;padding:26px 22px;margin-top:30px}
+.hoffnung .hk{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--hell)}
+.hoffnung h3{font-size:clamp(30px,5.6vw,42px);color:#fff;margin:8px 0 12px}
+.hoffnung p{font-size:17px}
+.hoffnung .motto{font-family:"GTN";font-size:clamp(24px,4.6vw,32px);color:#ff7dbf;line-height:1.15;margin:16px 0}
+.btns2{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;font-weight:700;border-radius:99px;padding:11px 18px;text-decoration:none}
+.btn.mg{background:var(--magenta);color:#fff}
+.btn.ol{background:rgba(255,255,255,.12);color:#fff}
 /* Schluss */
 .end{background:var(--tanne);color:#fff;padding:70px 0}
 .end h2{color:#fff;font-size:clamp(40px,8vw,64px);margin:0 0 16px}

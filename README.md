@@ -11,10 +11,9 @@ Versionsstand: `VERSION` und `CHANGELOG.md`. Änderungen kommen per Git, auf dem
       datenschutz.html    Entwurf – vor Veröffentlichung prüfen und ausfüllen
       favicon.svg
       assets/site.css     Gestaltung
-      assets/seite.js     Filter, Navigation, Teilen
+      assets/seite.js     Filter, Navigation, Zeitleiste, Teilen
       assets/fonts/       GrueneType Neue (Bündnis 90/Die Grünen), PT Sans (SIL OFL)
-    deploy/nginx.conf     Webserver mit Sicherheits-Headern und Passwortschutz
-    deploy/40-zugang.sh   legt beim Start die Zugangsdaten aus der .env an
+    deploy/nginx.conf     Webserver mit Sicherheits-Headern
     Dockerfile, docker-compose.yml
 
 ## Ausliefern
@@ -22,7 +21,6 @@ Versionsstand: `VERSION` und `CHANGELOG.md`. Änderungen kommen per Git, auf dem
     cd /srv/gruene
     git clone https://github.com/Fenryl179/gegendasgrundgesetz.git
     cd gegendasgrundgesetz
-    cp .env.example .env      # einmalig, dann Passwort in .env eintragen
     docker-compose up -d --build
 
 Update:
@@ -35,7 +33,7 @@ Im Cloudflare-Tunnel den Hostnamen `gegendasgrundgesetz.falco-weichselbaum.de` a
 
 1. Alle Zitate in `site/index.html` noch einmal mit dem Gutachten abgleichen (Links stehen bei jedem Fall).
 2. `site/impressum.html` und `site/datenschutz.html` ausfüllen (alles in eckigen Klammern).
-3. In allen drei HTML-Dateien die Zeile `<meta name="robots" content="noindex">` entfernen, in `deploy/nginx.conf` die Zeilen `auth_basic …` und den Header `X-Robots-Tag` entfernen.
+3. In allen drei HTML-Dateien die Zeile `<meta name="robots" content="noindex">` entfernen, in `deploy/nginx.conf` die Header `X-Robots-Tag` entfernen.
 4. `docker-compose up -d --build`
 
 ## Abschnitt „Aktuell“ pflegen

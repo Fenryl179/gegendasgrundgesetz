@@ -43,6 +43,18 @@
     ziele.forEach(function (z) { if (z) io.observe(z); });
   }
 
+  // Zeitleiste: Einträge beim Scrollen einblenden
+  var punkte = document.querySelectorAll(".zp");
+  if ("IntersectionObserver" in window && punkte.length) {
+    document.documentElement.classList.add("js");
+    var zio = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("sicht"); zio.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -10% 0px" });
+    punkte.forEach(function (p) { zio.observe(p); });
+  }
+
   // Teilen
   var share = document.getElementById("share");
   if (share) {
